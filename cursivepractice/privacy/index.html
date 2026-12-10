@@ -37,7 +37,7 @@
 <p class="lang"><a href="https://kirade.github.io/cursivepractice/privacy/ko/" hreflang="ko" lang="ko">한국어</a> | English</p>
 
 <h1>Cursive Practice Privacy Policy</h1>
-<p class="meta">Effective: December 9, 2026</p>
+<p class="meta">Effective: [1.2 release date, set before merging]</p>
 
 <p>Cursive Practice is an iPhone and iPad app for learning English cursive handwriting by tracing letters, words and sentences and having each stroke checked. This page explains what the app does with your information.</p>
 
@@ -47,6 +47,7 @@
   <li>There are no accounts and no login. Your practice records (what you practiced &ndash; a letter, a word, a line of a sentence or text you typed &ndash; and when, scores, whether a try passed, the kinds of mistakes found, and the letters you marked to practice again) are stored on your device only. The developer does not receive them, and they are not synced through iCloud. The strokes you write are used on your device to check them; they are not saved and never leave your device.</li>
   <li>Cursive Practice shows no ads. It has one optional in-app purchase, Full Access, and Apple processes the payment; the developer does not receive your payment details. Cursive Practice does not track you across other companies&rsquo; apps and websites.</li>
   <li>Cursive Practice sends anonymous usage statistics to PostHog to learn how features are used. It never sends which letters, words or sentences you wrote, the text you typed to practice, your strokes or drawings, or your scores, and you can turn this off in Settings. If your App Store country is in the EEA, the United Kingdom or Switzerland, the app sends no usage statistics at all.</li>
+  <li>Cursive Practice downloads the lists of words and phrases to practice (word packs) from the developer&rsquo;s server on Amazon Web Services (AWS). It only downloads them: it never sends your practice records, the text you typed, your scores or whether you bought Full Access. While it handles the download, AWS receives your device&rsquo;s IP address and the app&rsquo;s name, version and operating system, and the developer does not store them (section 2).</li>
   <li>Deleting the app deletes your practice records from your device (section 7).</li>
 </ul>
 </div>
@@ -61,19 +62,31 @@
   <li>Your practice records: for each finished try, which letter, word, sentence line or text it was and its kind (lowercase letter, uppercase letter, a word from a word pack, a line of a sentence, or text you typed), when you wrote it, the score (0 to 100), whether it passed, and the kinds of mistakes found (for example a missing or extra stroke, the start point, the direction, the order or the shape). Your <strong>To Practice Again</strong> list is worked out from these records. Text you type to practice is kept only in these records, on your device.</li>
   <li>The letters you marked to practice again, and when you marked them</li>
   <li>Your app settings, such as whether anonymous usage statistics are on, the size of the guide, whether a try is checked and moved on automatically, whether the stroke-order demo plays and the numbers and arrows show, and whether you write with or without the guide</li>
+  <li>Word packs downloaded from the developer&rsquo;s server (see <strong>Word packs from the developer&rsquo;s server</strong> below)</li>
 </ul>
-<p>Cursive Practice has no accounts and no server of its own for this data. The developer does not receive it, and it is not synced to other devices or through iCloud.</p>
+<p>Cursive Practice has no accounts and no server of its own for this data. The developer does not receive it, and it is not synced to other devices or through iCloud. The app does download word packs from the developer&rsquo;s server, but it sends none of this data there (see <strong>Word packs from the developer&rsquo;s server</strong> below).</p>
 <p><strong>The strokes you write.</strong> When you trace a letter or word with your finger or Apple Pencil, the strokes are compared with the model strokes on your device, and nothing is sent over the network for this. The strokes (their coordinates, timing and pressure) and a picture of your writing are not saved: your records keep the score and the result, not the writing.</p>
 <p><strong>Writing without the guide.</strong> A try you make without the guide is not saved in your records and is not sent as usage statistics. Its match percentage is worked out on your device only.</p>
 <p>Deleting the app deletes this data from your device. If you back up your iPhone or iPad (to iCloud or a computer), the backup can include this data, as with most apps.</p>
 <p>From time to time, at a point where you have just finished practicing, Cursive Practice may ask you for an App Store rating through Apple&rsquo;s standard rating prompt. There is no reward for rating. Apple handles your answer under its own policies, and the developer does not receive it.</p>
+<h3>Word packs from the developer&rsquo;s server</h3>
+<p>Cursive Practice downloads the lists of words and phrases to practice (word packs) from the developer&rsquo;s server, through Amazon CloudFront, a service of Amazon Web Services (AWS). The file contains only text (words, phrases and titles), no code. Everyone gets the same file, and whether a pack is open to you (free or Full Access) is decided on your device.</p>
+<ul>
+  <li><strong>When:</strong> when you open the app and when you come back to it from the background. If the app last checked less than an hour ago, it skips the check. It uses HTTPS only, and it asks whether the file has changed first, so an unchanged file is not downloaded again.</li>
+  <li><strong>What AWS receives:</strong> as with any connection over the internet, AWS (CloudFront) receives your device&rsquo;s IP address and a User-Agent that contains the app&rsquo;s name and version and your operating system.</li>
+  <li><strong>What is not sent:</strong> the app only downloads. It does not send your practice records, what you wrote, the text you typed, your scores or whether you bought Full Access.</li>
+  <li><strong>What the developer keeps:</strong> the developer does not store your IP address or User-Agent. CloudFront access logs (standard logs) and real-time logs, and S3 access logs, are turned off. AWS uses them only while it handles the request.</li>
+  <li><strong>On your device:</strong> downloaded word packs are stored in the app&rsquo;s storage on your device and are deleted with the app. Words and phrases from a pack that is no longer offered stay on your device, so they still show in your records and your <strong>To Practice Again</strong> list.</li>
+  <li><strong>Without an internet connection:</strong> if there is no connection or the download fails, the app skips it quietly and keeps working. You just do not get new packs.</li>
+  <li><strong>Separate from usage statistics:</strong> downloading word packs is not part of usage statistics (section 4). It works whatever the <strong>Send Anonymous Usage Statistics</strong> switch is set to, and also in the EEA, the United Kingdom and Switzerland. There is no setting to turn it off. If you turn off the internet connection, the app does not get new word packs, and you can keep using the app.</li>
+</ul>
 
 <h2>3. Ads, purchases and tracking</h2>
 <p>Cursive Practice shows no ads.</p>
 <p><strong>Full Access (in-app purchase).</strong> Lowercase letters a&ndash;z, five uppercase letters (A, C, L, M, S) and five words (love, hello, bloom, dream, grace) to try, the grading, the practice-again list and your records are free. Full Access is a one-time purchase that adds the other uppercase letters, all word packs, sentence practice and your own text. It is not a subscription and does not renew. Your records and the practice you have already done are never locked, whether or not you buy Full Access. The price is set by Apple for your App Store country and is shown by Apple before you buy.</p>
 <ul>
   <li>Apple processes the payment. The developer does not receive your payment details or information about your Apple account.</li>
-  <li>Whether you have bought Full Access is checked on your device from Apple&rsquo;s purchase records (StoreKit). The developer has no server and does not keep a list of buyers.</li>
+  <li>Whether you have bought Full Access is checked on your device from Apple&rsquo;s purchase records (StoreKit). The developer does not keep a list of buyers, and the app does not send whether you bought Full Access when it downloads word packs (section 2).</li>
   <li>To get Full Access again after reinstalling the app or on another device that uses the same Apple Account, use <strong>Restore Purchases</strong>. Refunds are handled by Apple (<a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>); the developer cannot issue them.</li>
 </ul>
 <p><strong>Tracking.</strong> Cursive Practice does not use the iOS advertising identifier (IDFA), does not show the iOS tracking permission prompt, and does not link your data with data from other companies&rsquo; apps and websites for advertising or share it with data brokers.</p>
@@ -99,7 +112,7 @@
   <li>The app does not create a user profile and does not link usage events to anything that identifies you. PostHog receives your IP address while the data is transmitted, but the project is set not to derive location from it and not to store it.</li>
 </ul>
 <p><strong>Where it is stored.</strong> PostHog stores the data in the United States.</p>
-<p><strong>How to turn it off or on.</strong> Settings &rarr; <strong>Send Anonymous Usage Statistics</strong>. Usage after you turn the switch off is not sent. Events that were already waiting on your device at that moment may still be sent while the app stays open, or later if you turn the switch back on. The app works the same whether the switch is on or off. The switch is on by default. For users whose App Store country is in the EEA, the United Kingdom or Switzerland, the app sends no usage statistics and does not start the analytics service, whatever the switch was set to in an earlier version, and Settings has no switch. Each time the app opens, it checks your App Store country first and sends nothing until it can tell.</p>
+<p><strong>How to turn it off or on.</strong> Settings &rarr; <strong>Send Anonymous Usage Statistics</strong>. Usage after you turn the switch off is not sent. Events that were already waiting on your device at that moment may still be sent while the app stays open, or later if you turn the switch back on. The app works the same whether the switch is on or off. The switch is on by default. For users whose App Store country is in the EEA, the United Kingdom or Switzerland, the app sends no usage statistics and does not start the analytics service, whatever the switch was set to in an earlier version, and Settings has no switch. Each time the app opens, it checks your App Store country first and sends no usage statistics until it can tell. This check does not apply to downloading word packs, which is separate from usage statistics (section 2).</p>
 <p><strong>Retention.</strong> Events are kept by PostHog for 1 year and are no longer queryable after that. They are used only to improve the app.</p>
 
 <h2>5. Feedback mail</h2>
@@ -109,7 +122,8 @@
 <ul>
   <li>Cursive Practice sends no usage statistics for you, and Settings has no switch for them. This applies even if you turned them on in an earlier version of the app.</li>
   <li>Cursive Practice shows no ads, so there is no advertising consent form.</li>
-  <li>The developer does not receive or keep your practice records. They are on your device, so you can see them in the app and delete them by deleting the app (section 7). The only personal information the developer may receive from you is a feedback mail you choose to send (section 5).</li>
+  <li>The developer does not receive or keep your practice records. They are on your device, so you can see them in the app and delete them by deleting the app (section 7). The developer receives a feedback mail only if you choose to send one (section 5). When the app downloads word packs, AWS receives your device&rsquo;s IP address and User-Agent, and the developer does not store them (section 2).</li>
+  <li>Word packs are downloaded in the EEA, the United Kingdom and Switzerland too, because downloading them is not part of usage statistics (section 2).</li>
   <li>If you turned on usage statistics in an earlier version, the events already sent are kept by PostHog for 1 year (section 7). PostHog processes data under its own policy. To use your rights with PostHog, see <a href="https://posthog.com/privacy">PostHog&rsquo;s Privacy Policy</a> and section 4.</li>
 </ul>
 
@@ -118,17 +132,18 @@
   <li><strong>Delete a letter from the practice-again list:</strong> a letter you marked yourself can be removed by swiping it away in the <strong>To Practice Again</strong> list. A letter whose last try did not pass leaves the list when you pass it. This does not delete your practice records.</li>
   <li><strong>Delete a typed text:</strong> on the Your Own Text screen, swipe it away under Practiced Before. This deletes that text and all its practice records from your device.</li>
   <li><strong>Delete the app:</strong> deletes your practice records and the other data in section 2 from your device. It also deletes the random identifier used for usage statistics. In this version the app has no button that deletes practice records on their own, except for typed texts (above).</li>
-  <li><strong>Stop usage statistics:</strong> turn off <strong>Send Anonymous Usage Statistics</strong> in Settings. In the EEA, the United Kingdom and Switzerland nothing is sent, so there is nothing to turn off.</li>
+  <li><strong>Stop usage statistics:</strong> turn off <strong>Send Anonymous Usage Statistics</strong> in Settings. In the EEA, the United Kingdom and Switzerland no usage statistics are sent, so there is nothing to turn off.</li>
 </ul>
 <p><strong>How long data is kept:</strong></p>
 <ul>
   <li>Data on your device stays until you delete the app.</li>
   <li>The developer holds no copy of your practice records, so there is nothing of them on the developer&rsquo;s side to delete.</li>
+  <li>Word pack downloads are not logged: CloudFront and S3 access logs are turned off, so there is no IP address or User-Agent from them on the developer&rsquo;s side to delete.</li>
   <li>Usage events already sent are kept by PostHog for 1 year. Because they are tied only to a random identifier, the developer cannot tell which events are yours and cannot delete them one by one.</li>
 </ul>
 
 <h2>8. Transfers of personal information outside Korea</h2>
-<p>Below are the items listed in Article 28-8(2) of Korea&rsquo;s Personal Information Protection Act for the one company that receives information from the app.</p>
+<p>Below are the items listed in Article 28-8(2) of Korea&rsquo;s Personal Information Protection Act for each company that receives information from the app.</p>
 <h3>PostHog (usage statistics)</h3>
 <div class="tablewrap">
 <table>
@@ -138,10 +153,22 @@
   <tr><th>Purpose</th><td>Usage statistics and app improvement</td></tr>
   <tr><th>When and how</th><td>While you use the app, when an event occurs, over the network, directly from your device (sent in batches)</td></tr>
   <tr><th>Retention</th><td>1 year at PostHog</td></tr>
-  <tr><th>How to refuse, and effect</th><td>Turn off <strong>Send Anonymous Usage Statistics</strong> in Settings. Usage after that is not sent. In the EEA, the United Kingdom and Switzerland nothing is sent. No app feature is blocked.</td></tr>
+  <tr><th>How to refuse, and effect</th><td>Turn off <strong>Send Anonymous Usage Statistics</strong> in Settings. Usage after that is not sent. In the EEA, the United Kingdom and Switzerland no usage statistics are sent. No app feature is blocked.</td></tr>
 </table>
 </div>
-<p>Cursive Practice shares user data only with the provider named in this policy: PostHog (usage statistics). Under its published terms and policies, PostHog protects user data at a level the same as or equal to what this policy describes.</p>
+<h3>Amazon Web Services (word packs)</h3>
+<div class="tablewrap">
+<table>
+  <tr><th>Recipient and contact</th><td>Amazon Web Services, Inc., 410 Terry Avenue North, Seattle, WA 98109-5210, USA. <a href="mailto:aws-korea-privacy@amazon.com">aws-korea-privacy@amazon.com</a></td></tr>
+  <tr><th>Country</th><td>The country of the AWS (Amazon CloudFront) location near you, which may be outside Korea. Amazon Web Services, Inc. is in the United States.</td></tr>
+  <tr><th>Items</th><td>Your device&rsquo;s IP address and User-Agent (the app&rsquo;s name and version, and operating system information)</td></tr>
+  <tr><th>Purpose</th><td>Delivering the lists of words and phrases to practice (word packs) to the app</td></tr>
+  <tr><th>When and how</th><td>When you open the app and when you come back to it from the background (if the app last checked more than an hour ago), over the network (HTTPS), directly from your device</td></tr>
+  <tr><th>Retention</th><td>While the request is handled. The developer does not store them (CloudFront and S3 access logs are turned off).</td></tr>
+  <tr><th>How to refuse, and effect</th><td>There is no setting to turn it off. If you turn off the internet connection, the app does not get new word packs, and you can keep using the app.</td></tr>
+</table>
+</div>
+<p>Cursive Practice shares user data only with the providers named in this policy: PostHog (usage statistics) and Amazon Web Services (word packs). Under their published terms and policies, they protect user data at a level the same as or equal to what this policy describes.</p>
 
 <h2>9. Your rights</h2>
 <p>You can see your practice records in the app, remove letters you marked to practice again, delete a text you typed, and delete everything on your device by deleting the app (section 7). The developer holds no copy of your practice records and does not know who you are, so there is almost nothing to look up. If you still have a request or a complaint, write to <a href="mailto:kirade.apps+cursivepractice@gmail.com">kirade.apps+cursivepractice@gmail.com</a>. For data held by PostHog, you can also contact them using the link above.</p>
@@ -155,7 +182,7 @@
 
 <h2>12. Changes</h2>
 <p>If this policy changes, the new version is posted here with a new effective date.</p>
-<p class="meta">Effective: December 9, 2026</p>
+<p class="meta">Effective: [1.2 release date, set before merging]</p>
 </main>
 </body>
 </html>
